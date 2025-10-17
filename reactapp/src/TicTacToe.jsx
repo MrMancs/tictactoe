@@ -29,6 +29,8 @@ function TicTacToe() {
   // TODO - implement backend GET: query previous match results
 
   const calculateWinner = function(board) {
+    var win = false
+
     
   }
 
