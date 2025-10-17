@@ -9,6 +9,14 @@ function TicTacToe() {
   const [nextPlayer, setNextPlayer] = useState('X');
   const [winner, setWinner] = useState(null);
 
+  const reset = () => toast.warn("Game resetted!", {
+    autoClose: 1000
+  })
+
+  const surrender = () => toast.error("Opponent wins by surrender!", {
+    autoClose: 2000
+  })
+
   const postResult = async (result) => {
     // TODO - implement backend POST
     await fetch('/api/result', {
@@ -71,10 +79,10 @@ return (
       }
     </div>
     <div className="controls">
-      <button >Restart</button>
-      <button >Surrender</button>
+      <button onClick={reset}>Restart</button>
+      <button onClick={surrender}>Surrender</button>
     </div>
-    {/*<ToastContainer position="top-center" />*/}
+    {<ToastContainer position="top-center" />}
   </div>
 );
 }
