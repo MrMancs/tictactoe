@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, use, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './App.css'; // with custom childish styles
@@ -7,16 +7,25 @@ function TicTacToe() {
   const [board, setBoard] = useState(Array(9).fill(null));
   const [nextPlayer, setNextPlayer] = useState('X');
   const [winner, setWinner] = useState(null);
+  const [totalResult, setTotalResult] = useState([]);
 
   const postResult = async (result) => {
     // TODO - implement backend POST
-    await fetch('/api/result', {
+    await fetch('http://localhost:3333/api/result', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({ result })
     });
+
+    await fetch("http://localhost:3333/api/results")
+    .then(async res => {
+      let data = await res.json()
+      setTotalResult(data)
+    })
+    .catch(console.warn)
+    .finally()
   };
   // TODO - implement backend GET: query previous match results
 
@@ -51,10 +60,10 @@ function TicTacToe() {
     const win = calculateWinner(newBoard);
     if (win) {
       setWinner(win);
-      toast(`${nextPlayer} wins!`);
+      toast.success(`${nextPlayer} wins!`);
       postResult(`${nextPlayer} wins`);
     } else if (!newBoard.includes(null)) {
-      toast('Draw!');
+      toast.warn('Draw!');
       postResult('Draw');
     }
     setNextPlayer(nextPlayer=="X" ? "O" : "X" );
@@ -107,6 +116,12 @@ return (
     <div className="controls">
       <button onClick={handleRestart}>Restart</button>
       <button onClick={handleSurrender}>Surrender</button>
+    </div>
+    <div>
+      {totalResult.map((row, idx) => <p
+        key={idx}>
+          {row}
+      </p>)}
     </div>
     {<ToastContainer position="top-center" />}
   </div>

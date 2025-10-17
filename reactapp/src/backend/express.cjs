@@ -6,14 +6,15 @@ const port = 3333
 app.use(express.json())
 app.use(cors())
 
-
+const result = []
 
 app.post("/api/result", (req, res) => {
-
+    result.push(req.body.result)
+    res.sendStatus(201)
 })
 
 app.get("/api/results", (req, res) => {
-    res.sendStatus(200)
+    res.status(200).json(result)
 })
 
 app.listen(port, ()=> {
