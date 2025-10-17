@@ -10,7 +10,6 @@ function TicTacToe() {
   const [totalResult, setTotalResult] = useState([]);
 
   const postResult = async (result) => {
-    // TODO - implement backend POST
     await fetch('http://localhost:3333/api/result', {
       method: 'POST',
       headers: {
@@ -27,7 +26,6 @@ function TicTacToe() {
     .catch(console.warn)
     .finally()
   };
-  // TODO - implement backend GET: query previous match results
 
   const calculateWinner = function(board) {
     var win = false
