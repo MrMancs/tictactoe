@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-// TODO - npm install express cors react-toastify /done
+import React, { Fragment, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './App.css'; // with custom childish styles
@@ -29,23 +28,25 @@ function TicTacToe() {
   };
   // TODO - implement backend GET: query previous match results
 
-  const calculateWinner = function(board) {/* TODO - implement */}
+  const calculateWinner = function(board) {
+    
+  }
 
   const handleClick = (idx) => {
-    //TODO - if (board[idx] || winner) return;
+    if (board[idx] || winner) return;
     const newBoard = board.slice();
-    newBoard[idx] = 'X'; // TODO
+    newBoard[idx] = nextPlayer;
     
     setBoard(newBoard);
-    setNextPlayer('O'); // TODO
+    setNextPlayer(nextPlayer=="X" ? "O" : "X" );
     const win = calculateWinner(newBoard);
     if (win) {
       setWinner(win);
-      //toast(`${win} wins!`);
-      //postResult(`${win} wins`);
+      toast(`${win} wins!`);
+      postResult(`${win} wins`);
     } else if (!newBoard.includes(null)) {
-      //toast('Draw!');
-      //postResult('Draw');
+      toast('Draw!');
+      postResult('Draw');
     }
   };
 
@@ -63,15 +64,17 @@ return (
         [0,1,2].map(row => (
           <div className="board-row" key={row}>
             {[0,1,2].map(col => {
-              const idx = row * col // TODO - recalculate button address index
+              const idx = row * 3 + col // TODO - recalculate button address index
               return (
-                <button 
-                  key="idx" 
-                  className="square" 
-                  
-                >
-                  {board?.idx} {/* TODO */}
-                </button>
+                <Fragment key={idx} >
+                  <button
+                    className="square" 
+                    onClick={() => handleClick(idx)}
+
+                  >
+                    {board?.idx ?? board[idx]}
+                  </button>
+                </Fragment>
               );
             })}
           </div>
