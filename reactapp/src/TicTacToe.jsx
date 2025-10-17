@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-// TODO - npm install express cors react-toastify
-//import { toast, ToastContainer } from 'react-toastify';
-//import 'react-toastify/dist/ReactToastify.css';
+// TODO - npm install express cors react-toastify /done
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import './App.css'; // with custom childish styles
 
 function TicTacToe() {
