@@ -31,7 +31,23 @@ function TicTacToe() {
   const calculateWinner = function(board) {
     var win = false
 
-    
+    for(var i = 0; i < 3; i++){
+      if(board[i*3] && board[i*3] == board[i*3+1] && board[i*3] == board[i*3+2] && board[i*3+1] == board[i*3+2]){
+        return win = true
+      }
+
+      if(board[i] && board[i] == board[i+3] && board[i] == board[i+6] && board[i+3] == board[i+6]){
+        return win = true
+      }
+    }
+
+    if(board[0] && board[0] == board[4] && board[0] == board[8] && board[4] == board[8]){
+      return win = true
+    }
+
+    if(board[2] && board[2] == board[4] && board[2] == board[6] && board[4] == board[6]){
+      return win = true
+    }
   }
 
   const handleClick = (idx) => {
@@ -40,16 +56,16 @@ function TicTacToe() {
     newBoard[idx] = nextPlayer;
     
     setBoard(newBoard);
-    setNextPlayer(nextPlayer=="X" ? "O" : "X" );
     const win = calculateWinner(newBoard);
     if (win) {
       setWinner(win);
-      toast(`${win} wins!`);
-      postResult(`${win} wins`);
+      toast(`${nextPlayer} wins!`);
+      postResult(`${nextPlayer} wins`);
     } else if (!newBoard.includes(null)) {
       toast('Draw!');
       postResult('Draw');
     }
+    setNextPlayer(nextPlayer=="X" ? "O" : "X" );
   };
 
   const handleRestart = () => {/* TODO */};
@@ -66,7 +82,7 @@ return (
         [0,1,2].map(row => (
           <div className="board-row" key={row}>
             {[0,1,2].map(col => {
-              const idx = row * 3 + col // TODO - recalculate button address index
+              const idx = row * 3 + col
               return (
                 <Fragment key={idx} >
                   <button
